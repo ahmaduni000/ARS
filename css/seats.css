@@ -1,0 +1,308 @@
+/* =============================================
+   AIRLINE RESERVATION SYSTEM - Seat Map Styles
+   ============================================= */
+
+.seat-selection-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.seat-map-wrapper {
+    flex: 1;
+    min-width: 300px;
+}
+
+.aircraft-layout {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 30px 20px;
+    position: relative;
+}
+
+.aircraft-nose {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.aircraft-nose i {
+    font-size: 32px;
+    color: var(--primary);
+}
+
+.aircraft-nose .cockpit-label {
+    font-size: 11px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.aircraft-body {
+    position: relative;
+    padding: 0 10px;
+}
+
+.aircraft-aisle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 15px;
+}
+
+.aircraft-aisle .aisle-label {
+    font-size: 11px;
+    color: var(--text-light);
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    align-items: center;
+}
+
+.seat-row .row-number {
+    width: 24px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.seat {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+    user-select: none;
+}
+
+.seat:hover {
+    transform: scale(1.1);
+    z-index: 2;
+}
+
+.seat.available {
+    background: #c8e6c9;
+    color: var(--success);
+    border-color: #a5d6a7;
+}
+
+.seat.available:hover {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+}
+
+.seat.booked {
+    background: #ffcdd2;
+    color: var(--danger);
+    border-color: #ef9a9a;
+    cursor: not-allowed;
+}
+
+.seat.reserved {
+    background: #fff9c4;
+    color: #f57f17;
+    border-color: #fff176;
+    cursor: not-allowed;
+}
+
+.seat.unavailable {
+    background: #e0e0e0;
+    color: var(--gray);
+    border-color: #bdbdbd;
+    cursor: not-allowed;
+}
+
+.seat.selected {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(26, 35, 126, 0.4);
+}
+
+.seat.window {
+    border-radius: 6px 6px 12px 12px;
+}
+
+.seat.aisle {
+    border-radius: 6px;
+}
+
+.seat.emergency {
+    border-color: var(--accent);
+    border-width: 2px;
+    border-style: dashed;
+}
+
+.seat .seat-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.seat:hover .seat-tooltip {
+    display: block;
+}
+
+/* Seat Spacing (aisle between C and D) */
+.seat-row .seat-spacer {
+    width: 24px;
+}
+
+/* Seat Legend */
+.seat-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+    border-top: 1px solid var(--gray-light);
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.seat-legend .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.seat-legend .legend-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid;
+}
+
+.seat-legend .legend-box.available {
+    background: #c8e6c9;
+    border-color: #a5d6a7;
+}
+
+.seat-legend .legend-box.booked {
+    background: #ffcdd2;
+    border-color: #ef9a9a;
+}
+
+.seat-legend .legend-box.reserved {
+    background: #fff9c4;
+    border-color: #fff176;
+}
+
+.seat-legend .legend-box.unavailable {
+    background: #e0e0e0;
+    border-color: #bdbdbd;
+}
+
+.seat-legend .legend-box.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.seat-legend .legend-box.emergency {
+    border-color: var(--accent);
+    border-style: dashed;
+}
+
+/* Seat Info Panel */
+.seat-info-panel {
+    width: 300px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    align-self: flex-start;
+}
+
+.seat-info-panel h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.seat-info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.seat-info-item .label {
+    color: var(--text-secondary);
+}
+
+.seat-info-item .value {
+    font-weight: 600;
+}
+
+@media screen and (max-width: 768px) {
+    .seat-selection-container {
+        flex-direction: column;
+    }
+
+    .seat-info-panel {
+        width: 100%;
+    }
+
+    .seat {
+        width: 30px;
+        height: 30px;
+        font-size: 9px;
+    }
+
+    .aircraft-layout {
+        padding: 20px 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .seat {
+        width: 26px;
+        height: 26px;
+        font-size: 8px;
+    }
+
+    .seat-row {
+        gap: 4px;
+    }
+
+    .seat-row .seat-spacer {
+        width: 16px;
+    }
+
+    .seat-legend {
+        gap: 10px;
+    }
+
+    .seat-legend .legend-item {
+        font-size: 11px;
+    }
+}

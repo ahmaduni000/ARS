@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-plane logo-icon"></i>
+            <h2>Sky<span>Wings</span></h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html" class="active"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Cancellation</h4>
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search..." />
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Cancellation</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Booking Cancellation</h2>
+                <p>Search for a booking and cancel it if needed</p>
+            </div>
+        </div>
+
+        <!-- Search Booking -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+                <h3><i class="fas fa-search"></i> Search Booking</h3>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: flex-end;">
+                <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                    <label>Enter Booking ID, Passenger Name, or Flight Number</label>
+                    <input type="text" id="cancelSearchInput" placeholder="e.g., BK-6A3F2B or passenger name..." />
+                </div>
+                <button class="btn btn-primary" id="searchBookingBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+
+        <!-- Result Message -->
+        <div id="cancelResult" style="display: none;"></div>
+
+        <!-- Booking Details -->
+        <div class="card" id="bookingDetails" style="display: none;">
+            <div class="card-header">
+                <h3><i class="fas fa-file-invoice"></i> Booking Details</h3>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <div class="billing-row"><span class="label">Booking ID</span><span class="value" id="cd_bookingId">-</span></div>
+                    <div class="billing-row"><span class="label">Passenger</span><span class="value" id="cd_passenger">-</span></div>
+                    <div class="billing-row"><span class="label">Flight</span><span class="value" id="cd_flight">-</span></div>
+                    <div class="billing-row"><span class="label">Route</span><span class="value" id="cd_route">-</span></div>
+                </div>
+                <div>
+                    <div class="billing-row"><span class="label">Date</span><span class="value" id="cd_date">-</span></div>
+                    <div class="billing-row"><span class="label">Seat</span><span class="value" id="cd_seat">-</span></div>
+                    <div class="billing-row"><span class="label">Class</span><span class="value" id="cd_class">-</span></div>
+                    <div class="billing-row"><span class="label">Status</span><span class="value" id="cd_status">-</span></div>
+                    <div class="billing-row"><span class="label">Amount Paid</span><span class="value" id="cd_amount">-</span></div>
+                </div>
+            </div>
+            <div style="display: none; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--gray-light);" id="cancelActions">
+                <input type="hidden" id="cancelBookingId">
+                <button class="btn btn-danger btn-lg" id="confirmCancelBtn">
+                    <i class="fas fa-ban"></i> Cancel This Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/cancellation.js"></script>
+</body>
+</html>

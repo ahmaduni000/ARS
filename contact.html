@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .contact-info-card { display: flex; align-items: flex-start; gap: 16px; padding: 20px; }
+        .contact-info-card i { font-size: 28px; color: var(--primary); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: rgba(26, 35, 126, 0.05); border-radius: 12px; }
+        .contact-info-card h4 { margin-bottom: 4px; }
+        .contact-info-card p { color: var(--text-secondary); font-size: 14px; }
+        .map-placeholder { background: var(--bg); border-radius: var(--radius-lg); height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-light); }
+        .map-placeholder i { font-size: 48px; margin-bottom: 12px; }
+        @media screen and (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><i class="fas fa-plane logo-icon"></i><h2>Sky<span>Wings</span></h2></div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Contact Us</h4>
+            <div class="navbar-search"><i class="fas fa-search"></i><input type="text" id="globalSearch" placeholder="Search..." /></div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn"><i class="fas fa-bell"></i><span class="badge" id="notifBadge">0</span></button>
+        </div>
+    </nav>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb"><a href="index.html"><i class="fas fa-home"></i></a><i class="fas fa-chevron-right"></i><span>Contact</span></div>
+
+        <div class="page-header">
+            <div>
+                <h2>Contact Us</h2>
+                <p>We're here to help you 24/7</p>
+            </div>
+        </div>
+
+        <div class="contact-grid">
+            <div>
+                <!-- Contact Form -->
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-header"><h3><i class="fas fa-envelope"></i> Send Us a Message</h3></div>
+                    <form id="contactForm" onsubmit="return handleContactForm(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" id="c_name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="c_email" required placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" id="c_subject" required placeholder="How can we help?">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="c_message" required placeholder="Write your message here..." rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="card">
+                    <div class="card-header"><h3><i class="fas fa-map-marked-alt"></i> Our Location</h3></div>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Google Maps Integration</p>
+                        <small style="color: var(--text-light);">SkyWings Headquarters, New York</small>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <!-- Contact Info -->
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-header"><h3><i class="fas fa-info-circle"></i> Contact Information</h3></div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-map-pin"></i>
+                        <div>
+                            <h4>Head Office</h4>
+                            <p>123 Aviation Avenue, Manhattan<br>New York, NY 10001, United States</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Phone Numbers</h4>
+                            <p>Reservations: +1 (800) 123-SKYW<br>Support: +1 (800) 456-HELP<br>International: +1 (212) 555-0199</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Addresses</h4>
+                            <p>General Inquiries: info@skywings.com<br>Reservations: bookings@skywings.com<br>Support: support@skywings.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Monday - Friday: 24/7 Support<br>Saturday - Sunday: 24/7 Support<br>Customer Service: Always Available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="card">
+                    <div class="card-header"><h3><i class="fas fa-link"></i> Quick Links</h3></div>
+                    <div class="grid-2" style="gap: 10px;">
+                        <a href="booking.html" class="btn btn-primary" style="justify-content: center;"><i class="fas fa-ticket-alt"></i> Book Flight</a>
+                        <a href="cancellation.html" class="btn btn-secondary" style="justify-content: center;"><i class="fas fa-ban"></i> Cancel Booking</a>
+                        <a href="ticket.html" class="btn btn-secondary" style="justify-content: center;"><i class="fas fa-ticket"></i> Boarding Pass</a>
+                        <a href="flights.html" class="btn btn-secondary" style="justify-content: center;"><i class="fas fa-plane"></i> View Flights</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function handleContactForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('c_name').value.trim();
+            const email = document.getElementById('c_email').value.trim();
+            const subject = document.getElementById('c_subject').value.trim();
+            const message = document.getElementById('c_message').value.trim();
+
+            if (name && email && subject && message) {
+                App.addNotification('Thank you ' + name + '! Your message has been received. We will get back to you within 24 hours.', 'success');
+                document.getElementById('contactForm').reset();
+            } else {
+                App.showToast('Please fill in all fields', 'error');
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>

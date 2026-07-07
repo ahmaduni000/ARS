@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .report-tabs {
+            display: flex;
+            gap: 0;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .report-tab {
+            flex: 1;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--card-bg);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .report-tab:hover {
+            color: var(--primary);
+            background: rgba(26, 35, 126, 0.03);
+        }
+
+        .report-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .report-tab i {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-plane logo-icon"></i>
+            <h2>Sky<span>Wings</span></h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html" class="active"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Reports</h4>
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search..." />
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Reports</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Reports & Analytics</h2>
+                <p>View detailed reports and insights</p>
+            </div>
+            <div>
+                <button class="btn btn-secondary" id="exportReportBtn"><i class="fas fa-download"></i> Export CSV</button>
+            </div>
+        </div>
+
+        <!-- Report Tabs -->
+        <div class="report-tabs">
+            <button class="report-tab active" data-period="daily"><i class="fas fa-calendar-day"></i> Daily</button>
+            <button class="report-tab" data-period="weekly"><i class="fas fa-calendar-week"></i> Weekly</button>
+            <button class="report-tab" data-period="monthly"><i class="fas fa-calendar-alt"></i> Monthly</button>
+            <button class="report-tab" data-period="all"><i class="fas fa-infinity"></i> All Time</button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid-4" style="margin-bottom: 20px;">
+            <div class="stat-card blue">
+                <div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+                <div class="stat-info">
+                    <h3 id="rpt_total">0</h3>
+                    <p>Total Bookings</p>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3 id="rpt_confirmed">0</h3>
+                    <p>Confirmed</p>
+                </div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-icon"><i class="fas fa-ban"></i></div>
+                <div class="stat-info">
+                    <h3 id="rpt_cancelled">0</h3>
+                    <p>Cancelled</p>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                <div class="stat-info">
+                    <h3 id="rpt_revenue">$0</h3>
+                    <p>Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid-2" style="margin-bottom: 20px;">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-bar"></i> Revenue Trend</h3>
+                </div>
+                <div class="chart-container" id="revenueChart">
+                    <div class="loading"><i class="fas fa-spinner"></i></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-plane"></i> Flight Occupancy</h3>
+                </div>
+                <div class="chart-container" id="occupancyChart">
+                    <div class="loading"><i class="fas fa-spinner"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings Table -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-list"></i> Bookings List</h3>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Passenger</th>
+                            <th>Flight</th>
+                            <th>Seat</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportBookingsBody">
+                        <tr><td colspan="7"><div class="loading"><i class="fas fa-spinner"></i></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

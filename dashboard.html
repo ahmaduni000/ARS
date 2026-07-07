@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-plane logo-icon"></i>
+            <h2>Sky<span>Wings</span></h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html" class="active"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Dashboard</h4>
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search..." />
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Dashboard</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's your airline overview.</p>
+            </div>
+            <div class="quick-actions">
+                <a href="flights.html" class="btn btn-primary"><i class="fas fa-plane"></i> Manage Flights</a>
+                <a href="booking.html" class="btn btn-accent"><i class="fas fa-ticket-alt"></i> New Booking</a>
+                <a href="reports.html" class="btn btn-secondary"><i class="fas fa-file-alt"></i> Reports</a>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="grid-4" id="statsCards">
+            <div class="stat-card blue">
+                <div class="stat-icon"><i class="fas fa-plane"></i></div>
+                <div class="stat-info">
+                    <h3 id="statTotalFlights">0</h3>
+                    <p>Total Flights</p>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon"><i class="fas fa-chair"></i></div>
+                <div class="stat-info">
+                    <h3 id="statTotalSeats">0</h3>
+                    <p>Total Seats</p>
+                </div>
+            </div>
+            <div class="stat-card teal">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3 id="statAvailableSeats">0</h3>
+                    <p>Available Seats</p>
+                </div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                <div class="stat-info">
+                    <h3 id="statBookedSeats">0</h3>
+                    <p>Booked Seats</p>
+                </div>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-icon"><i class="fas fa-ban"></i></div>
+                <div class="stat-info">
+                    <h3 id="statCancelled">0</h3>
+                    <p>Cancelled Bookings</p>
+                </div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                <div class="stat-info">
+                    <h3 id="statTodayFlights">0</h3>
+                    <p>Today's Flights</p>
+                </div>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3 id="statPassengers">0</h3>
+                    <p>Total Passengers</p>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                <div class="stat-info">
+                    <h3 id="statRevenue">$0</h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts & Recent Activity -->
+        <div class="grid-2" style="margin-top: 20px;">
+            <!-- Booking Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-bar"></i> Weekly Bookings</h3>
+                </div>
+                <div class="chart-container" id="bookingChart"></div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                </div>
+                <div class="activity-list" id="recentActivity">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No recent activity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Flights Table -->
+        <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+                <h3><i class="fas fa-calendar-day"></i> Today's Flights</h3>
+                <a href="schedule.html" class="btn btn-sm btn-secondary">View All</a>
+            </div>
+            <div class="dashboard-table">
+                <div id="todayFlightsTable">
+                    <div class="empty-state">
+                        <i class="fas fa-plane-slash"></i>
+                        <h3>No flights today</h3>
+                        <p>There are no flights scheduled for today.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function loadDashboard() {
+            const stats = Storage.getDashboardStats();
+            const bookings = Storage.getBookings();
+            const flights = Storage.getFlights();
+            const today = new Date().toISOString().split('T')[0];
+
+            // Update stats
+            document.getElementById('statTotalFlights').textContent = stats.totalFlights;
+            document.getElementById('statTotalSeats').textContent = stats.totalSeats.toLocaleString();
+            document.getElementById('statAvailableSeats').textContent = stats.availableSeats.toLocaleString();
+            document.getElementById('statBookedSeats').textContent = stats.bookedSeats.toLocaleString();
+            document.getElementById('statCancelled').textContent = stats.cancelledBookings;
+            document.getElementById('statTodayFlights').textContent = stats.todayFlights;
+            document.getElementById('statPassengers').textContent = stats.totalPassengers;
+            document.getElementById('statRevenue').textContent = '$' + stats.totalRevenue.toLocaleString();
+
+            // Weekly Chart
+            renderWeeklyChart();
+
+            // Recent Activity
+            renderRecentActivity(bookings);
+
+            // Today's Flights
+            renderTodayFlights(flights, today);
+        }
+
+        function renderWeeklyChart() {
+            const container = document.getElementById('bookingChart');
+            const bookings = Storage.getBookings();
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const today = new Date();
+            const weekData = [];
+
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(d.getDate() - i);
+                const dateStr = d.toISOString().split('T')[0];
+                const count = bookings.filter(b => b.bookingDate === dateStr).length;
+                weekData.push({ day: days[d.getDay()], count: dateStr === today.toISOString().split('T')[0] ? count : count });
+            }
+
+            const maxCount = Math.max(...weekData.map(d => d.count), 1);
+            let html = '';
+            const colors = ['#0d47a1', '#1565c0', '#1976d2', '#1e88e5', '#2196f3', '#42a5f5', '#ff6f00'];
+
+            weekData.forEach((d, i) => {
+                const height = Math.max(4, (d.count / maxCount) * 200);
+                html += `
+                    <div class="chart-bar" style="height: ${height}px; background: ${colors[i]};">
+                        <span class="chart-value">${d.count}</span>
+                        <span class="chart-label">${d.day}</span>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderRecentActivity(bookings) {
+            const container = document.getElementById('recentActivity');
+            const recent = [...bookings].reverse().slice(0, 6);
+
+            if (recent.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No recent activity</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            recent.forEach(b => {
+                const isCancel = b.bookingStatus === 'Cancelled';
+                const icon = isCancel ? 'cancel' : 'booking';
+                const iconClass = isCancel ? 'fa-ban' : 'fa-check-circle';
+                const label = isCancel ? 'Cancelled' : 'New Booking';
+                html += `
+                    <div class="activity-item">
+                        <div class="activity-icon ${icon}">
+                            <i class="fas ${iconClass}"></i>
+                        </div>
+                        <div class="activity-info">
+                            <p>${b.passengerName} - ${b.flightNumber}</p>
+                            <small>${label} | Seat ${b.seatNumber}</small>
+                        </div>
+                        <span class="activity-time">${b.bookingDate}</span>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderTodayFlights(flights, today) {
+            const container = document.getElementById('todayFlightsTable');
+            const todayFlights = flights.filter(f => f.departureDate === today);
+
+            if (todayFlights.length === 0) {
+                return;
+            }
+
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Flight</th>
+                            <th>Route</th>
+                            <th>Time</th>
+                            <th>Gate</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            todayFlights.forEach(f => {
+                html += `
+                    <tr>
+                        <td><strong>${f.flightId}</strong></td>
+                        <td>${f.departure} → ${f.destination}</td>
+                        <td>${App.formatTime(f.departureTime)} - ${App.formatTime(f.arrivalTime)}</td>
+                        <td>${f.gate}</td>
+                        <td><span class="status-badge ${f.status.toLowerCase()}">${f.status}</span></td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+</html>

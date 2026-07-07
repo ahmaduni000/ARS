@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/seats.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-plane logo-icon"></i>
+            <h2>Sky<span>Wings</span></h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html" class="active"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Seat Selection</h4>
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search..." />
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Seat Selection</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Interactive Seat Map</h2>
+                <p>Select your preferred seats from the available options</p>
+            </div>
+        </div>
+
+        <!-- Flight Selector -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-plane"></i> Select Flight</label>
+                    <select id="seatFlightSelect">
+                        <option value="">Choose a flight...</option>
+                    </select>
+                </div>
+                <div class="form-group" style="display: flex; align-items: flex-end; gap: 10px;">
+                    <button class="btn btn-secondary" id="resetSeatsBtn"><i class="fas fa-undo"></i> Reset</button>
+                    <button class="btn btn-accent" id="confirmSeatsBtn" disabled><i class="fas fa-check"></i> Confirm & Book</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seat Map -->
+        <div class="seat-selection-container" id="seatMapSection" style="display: none;">
+            <div class="seat-map-wrapper">
+                <div id="seatMapContainer">
+                    <div class="empty-state">
+                        <i class="fas fa-chair"></i>
+                        <h3>Select a Flight</h3>
+                        <p>Choose a flight above to view its seat layout</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seat-info-panel">
+                <h4><i class="fas fa-info-circle"></i> Flight Info</h4>
+                <div id="seatFlightInfo" style="font-size: 13px; margin-bottom: 15px; color: var(--text-secondary);"></div>
+
+                <h4><i class="fas fa-chart-pie"></i> Seat Stats</h4>
+                <div id="seatStats"></div>
+
+                <h4 style="margin-top: 15px;"><i class="fas fa-check-circle"></i> Selected Seats</h4>
+                <div id="selectedSeatsList" style="margin-top: 10px;">
+                    <p style="color: var(--text-light); font-size: 13px; text-align: center;">Click on available seats to select</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-accent" style="width: 100%;" id="confirmSeatsBtn2" disabled>
+                        <i class="fas fa-arrow-right"></i> Proceed to Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/seats.js"></script>
+    <script>
+        // Sync confirm buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn1 = document.getElementById('confirmSeatsBtn');
+            const btn2 = document.getElementById('confirmSeatsBtn2');
+
+            function syncConfirm() {
+                const sealed = Seats.getSelectedSeats();
+                const disabled = sealed.length === 0;
+                btn1.disabled = disabled;
+                btn2.disabled = disabled;
+            }
+
+            // Override the updateSeatInfo to also sync
+            const origUpdate = Seats.updateSeatInfo;
+            if (origUpdate) {
+                Seats.updateSeatInfo = function() {
+                    origUpdate.call(Seats);
+                    syncConfirm();
+                };
+            }
+
+            btn2.addEventListener('click', function() {
+                const flightId = document.getElementById('seatFlightSelect').value;
+                if (flightId) {
+                    const sealed = Seats.getSelectedSeats();
+                    window.location.href = 'booking.html?flight=' + flightId + '&seats=' + sealed.join(',');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

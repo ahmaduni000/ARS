@@ -1,0 +1,198 @@
+/* =============================================
+   AIRLINE RESERVATION SYSTEM - Booking Styles
+   ============================================= */
+
+/* --- Booking Steps --- */
+.booking-steps {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 30px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.booking-step {
+    flex: 1;
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-light);
+    border-bottom: 3px solid var(--gray-light);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.booking-step.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+.booking-step.completed {
+    color: var(--success);
+    border-bottom-color: var(--success);
+}
+
+.booking-step .step-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--gray-light);
+    color: var(--text-secondary);
+}
+
+.booking-step.active .step-number {
+    background: var(--primary);
+    color: #fff;
+}
+
+.booking-step.completed .step-number {
+    background: var(--success);
+    color: #fff;
+}
+
+/* --- Booking Form Sections --- */
+.booking-section {
+    display: none;
+}
+
+.booking-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* --- Billing Summary --- */
+.billing-summary {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.billing-summary h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.billing-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.billing-row.total {
+    border-top: 2px solid var(--primary);
+    margin-top: 10px;
+    padding-top: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.billing-row .label {
+    color: var(--text-secondary);
+}
+
+.billing-row .value {
+    font-weight: 500;
+}
+
+/* --- Booking Confirmation --- */
+.booking-confirmation {
+    text-align: center;
+    padding: 30px;
+}
+
+.booking-confirmation .success-icon {
+    font-size: 64px;
+    color: var(--success);
+    margin-bottom: 20px;
+}
+
+.booking-confirmation h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.booking-confirmation .booking-id {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.booking-confirmation p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* --- Booking History --- */
+.booking-history-item {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.booking-history-item:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.booking-history-item .bh-info h5 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.booking-history-item .bh-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+@media screen and (max-width: 768px) {
+    .booking-steps {
+        flex-direction: column;
+        border-radius: var(--radius);
+    }
+
+    .booking-step {
+        border-bottom: none;
+        border-left: 3px solid var(--gray-light);
+        padding: 10px 14px;
+        font-size: 12px;
+        justify-content: flex-start;
+    }
+
+    .booking-step.active {
+        border-left-color: var(--primary);
+    }
+
+    .booking-step.completed {
+        border-left-color: var(--success);
+    }
+
+    .booking-confirmation .booking-id {
+        font-size: 20px;
+    }
+}

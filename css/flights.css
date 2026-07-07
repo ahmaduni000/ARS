@@ -1,0 +1,139 @@
+/* =============================================
+   AIRLINE RESERVATION SYSTEM - Flights Styles
+   ============================================= */
+
+.flight-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.flight-detail-item {
+    padding: 8px 0;
+}
+
+.flight-detail-item .label {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.flight-detail-item .value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-top: 2px;
+}
+
+.flight-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+.flight-card-item {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    transition: var(--transition);
+    border-left: 4px solid var(--primary);
+}
+
+.flight-card-item:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.flight-card-item .fc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.flight-card-item .fc-header h4 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.flight-card-item .fc-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-top: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--gray-light);
+    margin-bottom: 12px;
+}
+
+.flight-card-item .fc-route .fc-city {
+    text-align: center;
+}
+
+.flight-card-item .fc-route .fc-city .city-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.flight-card-item .fc-route .fc-city .city-time {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.flight-card-item .fc-route .fc-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.flight-card-item .fc-route .fc-line .fc-duration {
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+.flight-card-item .fc-route .fc-line i {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.flight-card-item .fc-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.flight-card-item .fc-info span i {
+    width: 16px;
+    margin-right: 4px;
+    color: var(--primary);
+}
+
+.flight-card-item .fc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-light);
+}
+
+.flight-card-item .fc-footer .price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+@media screen and (max-width: 768px) {
+    .flight-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flight-card-grid {
+        grid-template-columns: 1fr;
+    }
+}

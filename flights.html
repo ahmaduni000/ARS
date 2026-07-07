@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flights - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/flights.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-plane logo-icon"></i>
+            <h2>Sky<span>Wings</span></h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html" class="active"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Flight Management</h4>
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search..." />
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Flights</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Flight Management</h2>
+                <p>Manage all flights - <span id="totalFlightsCount">0</span> total, <span id="activeFlightsCount">0</span> active</p>
+            </div>
+            <div>
+                <button class="btn btn-primary" id="addFlightBtn"><i class="fas fa-plus"></i> Add Flight</button>
+            </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-filter-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="flightSearch" placeholder="Search by flight, airline, city..." />
+            </div>
+            <select class="filter-select" id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Boarding">Boarding</option>
+                <option value="Delayed">Delayed</option>
+                <option value="Departed">Departed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Arrived">Arrived</option>
+            </select>
+        </div>
+
+        <!-- Flights Container -->
+        <div id="flightsContainer">
+            <div class="loading"><i class="fas fa-spinner"></i></div>
+        </div>
+    </div>
+
+    <!-- Flight Modal -->
+    <div class="modal" id="flightModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Flight Details</h3>
+                <button class="modal-close" onclick="Flights.closeModal('flightModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <form id="flightForm">
+                    <input type="hidden" id="flightIdInput">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Airline Name</label>
+                            <input type="text" id="f_airline" required placeholder="SkyWings Airlines">
+                        </div>
+                        <div class="form-group">
+                            <label>Aircraft Type</label>
+                            <input type="text" id="f_aircraft" required placeholder="Boeing 777">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Departure City</label>
+                            <input type="text" id="f_departure" required placeholder="New York (JFK)">
+                        </div>
+                        <div class="form-group">
+                            <label>Destination City</label>
+                            <input type="text" id="f_destination" required placeholder="London (LHR)">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Departure Date</label>
+                            <input type="date" id="f_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Departure Time</label>
+                            <input type="time" id="f_departureTime" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Arrival Time</label>
+                            <input type="time" id="f_arrivalTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Duration</label>
+                            <input type="text" id="f_duration" required placeholder="12h 00m">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gate Number</label>
+                            <input type="text" id="f_gate" required placeholder="A12">
+                        </div>
+                        <div class="form-group">
+                            <label>Total Seats</label>
+                            <input type="number" id="f_totalSeats" required min="1" placeholder="300">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ticket Price (USD)</label>
+                            <input type="number" id="f_price" required min="0" placeholder="45000">
+                        </div>
+                        <div class="form-group">
+                            <label>Flight Status</label>
+                            <select id="f_status" required>
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="Boarding">Boarding</option>
+                                <option value="Delayed">Delayed</option>
+                                <option value="Departed">Departed</option>
+                                <option value="Cancelled">Cancelled</option>
+                                <option value="Arrived">Arrived</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button class="btn btn-secondary modal-cancel" onclick="Flights.closeModal('flightModal')">Cancel</button>
+                <button class="btn btn-primary" id="saveFlightBtn"><i class="fas fa-save"></i> Save Flight</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/flights.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boarding Pass - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .boarding-pass {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .bp-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 24px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bp-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .bp-header .bp-booking-id {
+            font-size: 14px;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        .bp-body {
+            padding: 30px;
+        }
+
+        .bp-route {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px dashed var(--gray-light);
+            margin-bottom: 20px;
+        }
+
+        .bp-route .bp-city {
+            text-align: center;
+        }
+
+        .bp-route .bp-city .bp-city-code {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .bp-route .bp-city .bp-city-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .bp-route .bp-city .bp-time {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .bp-route .bp-flight-line {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bp-route .bp-flight-line i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .bp-route .bp-flight-line .bp-flight-no {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .bp-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 16px 0;
+        }
+
+        .bp-details .bp-detail-item .bp-label {
+            font-size: 11px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bp-details .bp-detail-item .bp-value {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .bp-footer {
+            background: var(--bg);
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .bp-torn {
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                var(--bg) 10px,
+                var(--bg) 20px
+            );
+        }
+
+        @media screen and (max-width: 768px) {
+            .bp-body {
+                padding: 20px;
+            }
+            .bp-header {
+                padding: 18px 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            .bp-route .bp-city .bp-city-code {
+                font-size: 22px;
+            }
+            .bp-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .bp-details {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .bp-route {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .bp-route .bp-flight-line {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-plane logo-icon"></i>
+            <h2>Sky<span>Wings</span></h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html" class="active"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Boarding Pass</h4>
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search..." />
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Boarding Pass</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Boarding Pass / Ticket</h2>
+                <p>View, print, or download your boarding pass</p>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="card" style="margin-bottom: 20px;">
+            <div style="display: flex; gap: 10px; align-items: flex-end;">
+                <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                    <label>Enter Booking ID</label>
+                    <input type="text" id="ticketSearchInput" placeholder="e.g., BK-6A3F2B" />
+                </div>
+                <button class="btn btn-primary" id="ticketSearchBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+
+        <!-- Ticket Result -->
+        <div id="ticketResult" style="display: none;">
+            <div style="display: flex; gap: 10px; margin-bottom: 16px; justify-content: flex-end;" class="no-print">
+                <button class="btn btn-secondary" id="printTicketBtn"><i class="fas fa-print"></i> Print</button>
+                <button class="btn btn-primary" id="downloadTicketBtn"><i class="fas fa-download"></i> Download</button>
+            </div>
+            <div id="ticketContent">
+                <div class="boarding-pass">
+                    <div class="bp-header">
+                        <div>
+                            <h2><i class="fas fa-plane"></i> SkyWings Airlines</h2>
+                            <p style="opacity: 0.8; font-size: 13px; margin-top: 4px;">Boarding Pass</p>
+                        </div>
+                        <div class="bp-booking-id" id="t_bookingId">BK-XXXXXX</div>
+                    </div>
+                    <div class="bp-torn"></div>
+                    <div class="bp-body">
+                        <div class="bp-route">
+                            <div class="bp-city">
+                                <div class="bp-city-code" id="t_departure">JFK</div>
+                                <div class="bp-city-name" id="t_departureTime">08:00</div>
+                            </div>
+                            <div class="bp-flight-line">
+                                <i class="fas fa-plane"></i>
+                                <span class="bp-flight-no" id="t_flight">ARS-1001</span>
+                            </div>
+                            <div class="bp-city">
+                                <div class="bp-city-code" id="t_destination">LHR</div>
+                                <div class="bp-city-name" id="t_arrivalTime">20:00</div>
+                            </div>
+                        </div>
+                        <div class="bp-details">
+                            <div class="bp-detail-item">
+                                <div class="bp-label">Passenger</div>
+                                <div class="bp-value" id="t_passenger">-</div>
+                            </div>
+                            <div class="bp-detail-item">
+                                <div class="bp-label">Airline</div>
+                                <div class="bp-value" id="t_airline">SkyWings Airlines</div>
+                            </div>
+                            <div class="bp-detail-item">
+                                <div class="bp-label">Date</div>
+                                <div class="bp-value" id="t_date">-</div>
+                            </div>
+                            <div class="bp-detail-item">
+                                <div class="bp-label">Seat</div>
+                                <div class="bp-value" id="t_seat">-</div>
+                            </div>
+                            <div class="bp-detail-item">
+                                <div class="bp-label">Gate</div>
+                                <div class="bp-value" id="t_gate">-</div>
+                            </div>
+                            <div class="bp-detail-item">
+                                <div class="bp-label">Class</div>
+                                <div class="bp-value" id="t_class">Economy</div>
+                            </div>
+                            <div class="bp-detail-item">
+                                <div class="bp-label">Price</div>
+                                <div class="bp-value" id="t_price">$0</div>
+                            </div>
+                            <div class="bp-detail-item">
+                                <div class="bp-label">Status</div>
+                                <div class="bp-value" id="t_status">-</div>
+                            </div>
+                            <div class="bp-detail-item">
+                                <div class="bp-label">QR Code</div>
+                                <div id="t_qrCode">
+                                    <div style="width: 60px; height: 60px; background: var(--bg); border-radius: 6px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--gray-light);">
+                                        <i class="fas fa-qrcode" style="font-size: 24px; color: var(--primary);"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bp-footer">
+                        <span>Thank you for choosing SkyWings Airlines</span>
+                        <span>Have a pleasant flight!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ticket.js"></script>
+</body>
+</html>

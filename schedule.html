@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Schedule - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/flights.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-plane logo-icon"></i>
+            <h2>Sky<span>Wings</span></h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html" class="active"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Flight Schedule</h4>
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search..." />
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Flight Schedule</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Flight Schedule</h2>
+                <p>View complete flight schedules at a glance</p>
+            </div>
+            <div>
+                <button class="btn btn-secondary" onclick="App.exportToCSV(Storage.getFlights(), 'flight_schedule')">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-filter-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="scheduleSearch" placeholder="Search by flight, city, airline..." />
+            </div>
+            <input type="date" class="filter-select" id="scheduleDate">
+            <select class="filter-select" id="scheduleStatus">
+                <option value="All">All Status</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Boarding">Boarding</option>
+                <option value="Delayed">Delayed</option>
+                <option value="Departed">Departed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Arrived">Arrived</option>
+            </select>
+            <select class="filter-select" id="sortOrder">
+                <option value="time">Sort by Time</option>
+                <option value="date">Sort by Date</option>
+                <option value="price">Sort by Price</option>
+            </select>
+        </div>
+
+        <!-- Schedule Table -->
+        <div class="card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Flight</th>
+                            <th>Airline</th>
+                            <th>Departure</th>
+                            <th>Destination</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Arrival</th>
+                            <th>Gate</th>
+                            <th>Seats</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function loadSchedule() {
+            const flights = Storage.getFlights();
+            renderSchedule(flights);
+            setupScheduleEvents();
+        }
+
+        function renderSchedule(flights) {
+            const tbody = document.getElementById('scheduleBody');
+            if (flights.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="12"><div class="empty-state"><i class="fas fa-plane-slash"></i><h3>No Flights Found</h3></div></td></tr>`;
+                return;
+            }
+
+            let html = '';
+            flights.forEach(f => {
+                html += `
+                    <tr>
+                        <td><strong>${f.flightId}</strong></td>
+                        <td>${f.airline}</td>
+                        <td>${f.departure}</td>
+                        <td>${f.destination}</td>
+                        <td>${App.formatDate(f.departureDate)}</td>
+                        <td>${App.formatTime(f.departureTime)}</td>
+                        <td>${App.formatTime(f.arrivalTime)}</td>
+                        <td>${f.gate}</td>
+                        <td>${f.availableSeats}/${f.totalSeats}</td>
+                        <td>${App.formatCurrencyUSD(f.ticketPrice)}</td>
+                        <td><span class="status-badge ${f.status.toLowerCase()}">${f.status}</span></td>
+                        <td>
+                            <a href="booking.html?flight=${f.flightId}" class="btn btn-sm btn-accent">
+                                <i class="fas fa-shopping-cart"></i>
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function setupScheduleEvents() {
+            const searchInput = document.getElementById('scheduleSearch');
+            const dateInput = document.getElementById('scheduleDate');
+            const statusSelect = document.getElementById('scheduleStatus');
+            const sortSelect = document.getElementById('sortOrder');
+
+            function filterAndRender() {
+                let flights = Storage.getFlights();
+                const query = searchInput.value.toLowerCase();
+                const date = dateInput.value;
+                const status = statusSelect.value;
+                const sort = sortSelect.value;
+
+                if (query) {
+                    flights = flights.filter(f =>
+                        f.flightId.toLowerCase().includes(query) ||
+                        f.airline.toLowerCase().includes(query) ||
+                        f.departure.toLowerCase().includes(query) ||
+                        f.destination.toLowerCase().includes(query)
+                    );
+                }
+
+                if (date) {
+                    flights = flights.filter(f => f.departureDate === date);
+                }
+
+                if (status !== 'All') {
+                    flights = flights.filter(f => f.status === status);
+                }
+
+                if (sort === 'time') {
+                    flights.sort((a, b) => a.departureTime.localeCompare(b.departureTime));
+                } else if (sort === 'date') {
+                    flights.sort((a, b) => a.departureDate.localeCompare(b.departureDate));
+                } else if (sort === 'price') {
+                    flights.sort((a, b) => a.ticketPrice - b.ticketPrice);
+                }
+
+                renderSchedule(flights);
+            }
+
+            searchInput.addEventListener('keyup', filterAndRender);
+            dateInput.addEventListener('change', filterAndRender);
+            statusSelect.addEventListener('change', filterAndRender);
+            sortSelect.addEventListener('change', filterAndRender);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadSchedule);
+    </script>
+</body>
+</html>

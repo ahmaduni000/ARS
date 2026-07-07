@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .about-hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border-radius: var(--radius-lg);
+            margin-bottom: 30px;
+        }
+        .about-hero h1 { font-size: 32px; margin-bottom: 10px; }
+        .about-hero p { opacity: 0.9; font-size: 16px; }
+        .about-section h2 { font-size: 24px; margin-bottom: 20px; color: var(--primary); }
+        .about-section p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; }
+        .mission-vision { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .mv-card { padding: 24px; text-align: center; }
+        .mv-card i { font-size: 36px; color: var(--primary); margin-bottom: 12px; }
+        .mv-card h3 { margin-bottom: 10px; }
+        .mv-card p { color: var(--text-secondary); font-size: 14px; }
+        @media screen and (max-width: 768px) {
+            .mission-vision { grid-template-columns: 1fr; }
+            .about-hero h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><i class="fas fa-plane logo-icon"></i><h2>Sky<span>Wings</span></h2></div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>About Us</h4>
+            <div class="navbar-search"><i class="fas fa-search"></i><input type="text" id="globalSearch" placeholder="Search..." /></div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn"><i class="fas fa-bell"></i><span class="badge" id="notifBadge">0</span></button>
+        </div>
+    </nav>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb"><a href="index.html"><i class="fas fa-home"></i></a><i class="fas fa-chevron-right"></i><span>About</span></div>
+
+        <div class="about-hero">
+            <h1><i class="fas fa-plane"></i> About SkyWings Airlines</h1>
+            <p>Your trusted partner in air travel since 2010</p>
+        </div>
+
+        <div class="about-section card" style="margin-bottom: 20px;">
+            <h2>Who We Are</h2>
+            <p>SkyWings Airlines is a premier airline dedicated to providing exceptional travel experiences to passengers worldwide. With a fleet of modern aircraft and a commitment to safety, comfort, and punctuality, we connect major cities across the globe.</p>
+            <p>Founded in 2010, SkyWings has grown from a small regional carrier to an international airline serving over 100 destinations. Our team of experienced professionals works tirelessly to ensure every journey is smooth, enjoyable, and memorable.</p>
+        </div>
+
+        <div class="mission-vision" style="margin-bottom: 20px;">
+            <div class="card mv-card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Our Mission</h3>
+                <p>To provide safe, reliable, and affordable air travel while delivering exceptional customer service that exceeds expectations.</p>
+            </div>
+            <div class="card mv-card">
+                <i class="fas fa-eye"></i>
+                <h3>Our Vision</h3>
+                <p>To become the world's most trusted and admired airline, setting new standards in aviation excellence and passenger satisfaction.</p>
+            </div>
+        </div>
+
+        <div class="about-section card">
+            <h2>Our Services</h2>
+            <div class="grid-3">
+                <div class="feature-card"><i class="fas fa-shield-alt"></i><h3>Safety First</h3><p>Modern fleet with rigorous maintenance and safety protocols</p></div>
+                <div class="feature-card"><i class="fas fa-concierge-bell"></i><h3>Premium Service</h3><p>World-class in-flight service and customer support</p></div>
+                <div class="feature-card"><i class="fas fa-map-marked-alt"></i><h3>Global Network</h3><p>Connecting 100+ destinations across 50 countries</p></div>
+                <div class="feature-card"><i class="fas fa-leaf"></i><h3>Eco-Friendly</h3><p>Committed to sustainable aviation and carbon reduction</p></div>
+                <div class="feature-card"><i class="fas fa-mobile-alt"></i><h3>Digital Innovation</h3><p>Seamless booking and management through our platform</p></div>
+                <div class="feature-card"><i class="fas fa-award"></i><h3>Award Winning</h3><p>Recognized for excellence in service and operations</p></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

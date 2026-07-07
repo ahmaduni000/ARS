@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Flight - SkyWings Airlines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-plane logo-icon"></i>
+            <h2>Sky<span>Wings</span></h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li class="menu-label">Main</li>
+            <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+            <li><a href="flights.html"><i class="fas fa-plane"></i> Flights</a></li>
+            <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+            <li><a href="booking.html" class="active"><i class="fas fa-ticket-alt"></i> Book Flight</a></li>
+            <li><a href="seats.html"><i class="fas fa-chair"></i> Seat Selection</a></li>
+            <li class="menu-label">Management</li>
+            <li><a href="passengers.html"><i class="fas fa-users"></i> Passengers</a></li>
+            <li><a href="cancellation.html"><i class="fas fa-ban"></i> Cancellation</a></li>
+            <li><a href="ticket.html"><i class="fas fa-ticket"></i> Boarding Pass</a></li>
+            <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+            <li class="menu-label">Info</li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="hamburger" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <h4>Book Flight</h4>
+            <div class="navbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search..." />
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="nav-icon" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Book Flight</span>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h2>Flight Booking</h2>
+                <p>Complete your booking in 4 easy steps</p>
+            </div>
+        </div>
+
+        <!-- Booking Steps -->
+        <div class="booking-steps">
+            <div class="booking-step active">
+                <span class="step-number">1</span>
+                Flight & Seat
+            </div>
+            <div class="booking-step">
+                <span class="step-number">2</span>
+                Passenger Details
+            </div>
+            <div class="booking-step">
+                <span class="step-number">3</span>
+                Payment & Review
+            </div>
+            <div class="booking-step">
+                <span class="step-number">4</span>
+                Confirmation
+            </div>
+        </div>
+
+        <!-- Step 1: Flight & Seat Selection -->
+        <div class="booking-section active" data-step="1">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-plane"></i> Select Flight & Seat</h3>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-plane"></i> Flight</label>
+                        <select id="b_flight" required>
+                            <option value="">Choose flight...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-chair"></i> Seat Number</label>
+                        <input type="text" id="b_seat" placeholder="e.g., 12A or 14B, 15C" />
+                        <small style="color: var(--text-light);">Click <a href="seats.html" target="_blank">here</a> to open seat map</small>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Travel Class</label>
+                        <select id="b_class">
+                            <option value="Economy">Economy</option>
+                            <option value="Premium Economy">Premium Economy</option>
+                            <option value="Business">Business</option>
+                            <option value="First Class">First Class</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-users"></i> Number of Passengers</label>
+                        <select id="b_passengers">
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4 Passengers</option>
+                            <option value="5">5 Passengers</option>
+                            <option value="6">6 Passengers</option>
+                            <option value="7">7 Passengers</option>
+                            <option value="8">8 Passengers</option>
+                            <option value="9">9 Passengers</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <h4 style="font-size: 14px; margin-bottom: 10px;">Price Preview</h4>
+                    <div id="billingPreview">
+                        <p style="color: var(--text-light);">Select a flight to see pricing</p>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 16px; text-align: right;">
+                <button class="btn btn-primary btn-next"><i class="fas fa-arrow-right"></i> Next Step</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Passenger Details -->
+        <div class="booking-section" data-step="2">
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-user"></i> Passenger Information</h3>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="b_name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CNIC / Passport Number</label>
+                        <input type="text" id="b_cnic" placeholder="12345-6789012-3" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="b_phone" placeholder="+92-300-1234567" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="b_email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="b_gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="b_dob" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Departure City</label>
+                        <input type="text" id="b_departure" placeholder="Auto-filled from flight" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Destination City</label>
+                        <input type="text" id="b_destination" placeholder="Auto-filled from flight" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Travel Date</label>
+                        <input type="date" id="b_travelDate" required>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 16px; display: flex; justify-content: space-between;">
+                <button class="btn btn-secondary btn-prev"><i class="fas fa-arrow-left"></i> Previous</button>
+                <button class="btn btn-primary btn-next"><i class="fas fa-arrow-right"></i> Review & Pay</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Payment & Review -->
+        <div class="booking-section" data-step="3">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-file-invoice"></i> Billing Summary</h3>
+                    </div>
+                    <div class="billing-summary">
+                        <h4>Fare Breakdown</h4>
+                        <div class="billing-row">
+                            <span class="label">Base Fare</span>
+                            <span class="value" id="bill_baseFare">$0</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Extra Baggage</span>
+                            <span class="value" id="bill_baggage">$0</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Seat Upgrade</span>
+                            <span class="value" id="bill_seatUpgrade">$0</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Meal Selection</span>
+                            <span class="value" id="bill_meal">$0</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Airport Tax</span>
+                            <span class="value" id="bill_airportTax">$0</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Service Charges</span>
+                            <span class="value" id="bill_serviceCharges">$0</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Discount</span>
+                            <span class="value" id="bill_discount">$0</span>
+                        </div>
+                        <div class="billing-row total">
+                            <span>Grand Total</span>
+                            <span id="bill_grandTotal">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card" style="margin-bottom: 16px;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-plus-circle"></i> Additional Options</h3>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Extra Baggage ($)</label>
+                                <input type="number" class="extra-charge" id="charge_baggage" value="0" min="0" step="500" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Seat Upgrade ($)</label>
+                                <input type="number" class="extra-charge" id="charge_seat" value="0" min="0" step="1000" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Meal Selection ($)</label>
+                                <input type="number" class="extra-charge" id="charge_meal" value="0" min="0" step="500" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Discount ($)</label>
+                                <input type="number" class="extra-charge" id="charge_discount" value="0" min="0" step="500" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-check-circle"></i> Booking Review</h3>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Flight</span>
+                            <span class="value" id="review_flight">-</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Route</span>
+                            <span class="value" id="review_route">-</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Date / Time</span>
+                            <span class="value" id="review_date">-</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Passenger</span>
+                            <span class="value" id="review_passenger">-</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Seat</span>
+                            <span class="value" id="review_seat">-</span>
+                        </div>
+                        <div class="billing-row">
+                            <span class="label">Class</span>
+                            <span class="value" id="review_class">-</span>
+                        </div>
+                        <div class="billing-row total">
+                            <span>Total</span>
+                            <span id="review_total">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 16px; display: flex; justify-content: space-between;">
+                <button class="btn btn-secondary btn-prev"><i class="fas fa-arrow-left"></i> Previous</button>
+                <button class="btn btn-success btn-lg" id="confirmBookingBtn"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Confirmation -->
+        <div class="booking-section" data-step="4">
+            <div class="card">
+                <div class="booking-confirmation">
+                    <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                    <h2>Booking Confirmed!</h2>
+                    <p>Your flight has been successfully booked. Please save your Booking ID for future reference.</p>
+                    <div class="booking-id" id="confirm_bookingId">BK-XXXXXX</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; max-width: 500px; margin: 20px auto;">
+                        <div><strong>Flight:</strong> <span id="confirm_flight">-</span></div>
+                        <div><strong>Route:</strong> <span id="confirm_route">-</span></div>
+                        <div><strong>Date:</strong> <span id="confirm_date">-</span></div>
+                        <div><strong>Time:</strong> <span id="confirm_time">-</span></div>
+                        <div><strong>Passenger:</strong> <span id="confirm_passenger">-</span></div>
+                        <div><strong>Seat:</strong> <span id="confirm_seat">-</span></div>
+                        <div><strong>Class:</strong> <span id="confirm_class">-</span></div>
+                        <div><strong>Gate:</strong> <span id="confirm_gate">-</span></div>
+                        <div><strong>Total Paid:</strong> <span id="confirm_total">$0</span></div>
+                    </div>
+                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                        <a href="ticket.html" class="btn btn-primary" id="link_toTicket"><i class="fas fa-ticket"></i> View Boarding Pass</a>
+                        <a href="passengers.html" class="btn btn-secondary" id="link_toPassengers"><i class="fas fa-users"></i> Manage Booking</a>
+                        <button class="btn btn-accent" id="newBookingBtn"><i class="fas fa-plus"></i> New Booking</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
